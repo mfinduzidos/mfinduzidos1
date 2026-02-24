@@ -1,0 +1,62 @@
+{
+  "systemSetup": [
+    {
+      "name": "Install pnpm",
+      "command": "npm install -g pnpm"
+    }
+  ],
+  "templateName": "custom",
+  "projectDependencies": [
+    {
+      "name": "Install Dependencies",
+      "command": "pnpm install"
+    }
+  ],
+  "codeChecks": [
+    {
+      "name": "Run Lint",
+      "command": "pnpm lint"
+    }
+  ],
+  "buildSteps": [
+    {
+      "name": "Run Database Migrations",
+      "command": "pnpm db:migrate"
+    },
+    {
+      "name": "Build Project",
+      "command": "pnpm build"
+    }
+  ],
+  "runStep": [
+    {
+      "name": "Start Dev Server",
+      "command": "pnpm dev --port 3000",
+      "port": "3000"
+    }
+  ],
+  "deploySteps": [
+    {
+      "name": "Build for Production",
+      "command": "pnpm build"
+    },
+    {
+      "name": "Start Production Server",
+      "command": "pnpm start"
+    }
+  ],
+  "cleanupFiles": [
+    "node_modules",
+    ".next",
+    "dist",
+    "*.log",
+    "tsconfig.tsbuildinfo"
+  ],
+  "packageManager": "pnpm",
+  "envPaths": [
+    {
+      "name": "default",
+      "path": ".env"
+    }
+  ]
+}
